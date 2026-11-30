@@ -55,7 +55,7 @@ const router = createBrowserRouter(
         }
       />
       <Route
-        path='/reset-password'
+        path='/reset-password/:token'
         element={
           <RedirectLoggedInUser>
             <ResetPassword />

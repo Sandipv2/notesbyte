@@ -3,6 +3,8 @@ import { useForm } from "react-hook-form"
 
 import { MdOutlineMailOutline } from "react-icons/md";
 
+import { useAuthStore } from "../store/authStore";
+
 function ForgotPassword() {
   const {
     register,
@@ -10,8 +12,14 @@ function ForgotPassword() {
     formState: { errors },
   } = useForm();
 
-  const submitHandler = () => {
-    
+  const { forgotPassword } = useAuthStore();
+
+  const submitHandler = async (e) => {
+    try {
+      await forgotPassword(e.email);
+    } catch (error) {
+      console.log(err.response?.data?.message || err.message)
+    }
   }
 
   return (
@@ -45,7 +53,7 @@ function ForgotPassword() {
           Don't have an account? <Link to='/register' className="text-blue-600 underline">Sign up here</Link>
         </p>
 
-         <Link to="/" className="text-center text-lg text-blue-600 underline">Go to home page</Link>
+        <Link to="/" className="text-center text-lg text-blue-600 underline">Go to home page</Link>
       </form>
     </div>
   )

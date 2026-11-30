@@ -52,11 +52,6 @@ function Login() {
             <input
               {...register("password", {
                 required: "Field is required.",
-                minLength: { value: 8, message: "Minimum length must be 8" },
-                pattern: {
-                  value: /^(?=.*[A-Z])(?=.*[a-z])(?=.*[!@#$&*])(?=.*[0-9]).{8,}$/,
-                  message: 'Must include uppercase, lowercase, number, and special char',
-                }
               })}
               type="password"
               placeholder="Password"
@@ -68,7 +63,7 @@ function Login() {
         <Link to="/forgot-password" className="w-full text-left text-lg text-blue-600 underline">
           Forgot Password?
         </Link>
-        <button type="submit" 
+        <button type="submit"
           disabled={isLoading}
           className="w-full cursor-pointer rounded-full bg-cyan-400 px-4 py-2 text-xl font-extrabold text-black duration-300 hover:scale-95 hover:bg-cyan-600"
         >
